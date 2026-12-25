@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Details - Fashion Store</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffe4ec;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            background: white;
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+        }
+
+        h1 {
+            color: #e91e63;
+            text-align: center;
+        }
+
+        .details {
+            line-height: 2;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background: #e91e63;
+            color: white;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 20px;
+            color: #e91e63;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        a {
+            display: inline-block;
+            background: #e91e63;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Order Details</h1>
+
+    <div class="details">
+        <p><strong>Order ID:</strong> {{ order.id }}</p>
+        <p><strong>Customer Name:</strong> {{ order.customer_name }}</p>
+        <p><strong>Address:</strong> {{ order.address }}</p>
+        <p><strong>Order Date:</strong> {{ order.created_at }}</p>
+    </div>
+
+    <h2>Ordered Products</h2>
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+
+        {% for item in order_items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>₹{{ item.price }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p class="total">
+        Total: ₹{{ order.total_amount }}
+    </p>
+
+    <a href="/">Continue Shopping</a>
+
+</div>
+
+</body>
+</html>

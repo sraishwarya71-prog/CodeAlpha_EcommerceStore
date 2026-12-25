@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - Fashion Store</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffe4ec;
+        }
+
+        header {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .checkout-box {
+            background: white;
+            width: 400px;
+            max-width: calc(100% - 70px);
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px #ccc;
+            text-align: center;
+        }
+
+        h2 {
+            color: #e91e63;
+        }
+
+        input, textarea {
+            width: 95%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #e91e63;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #c2185b;
+        }
+
+        a {
+            color: #e91e63;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fashion Store</h1>
+    <p>Secure Checkout</p>
+</header>
+
+<div class="checkout-box">
+
+    <h2>Complete Your Order</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input
+            type="text"
+            name="customer_name"
+            placeholder="Enter Your Full Name"
+            required
+        >
+
+        <textarea
+            name="address"
+            placeholder="Enter Your Delivery Address"
+            rows="4"
+            required
+        ></textarea>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+    <p><a href="/cart/">Back to Cart</a></p>
+
+</div>
+
+</body>
+</html>

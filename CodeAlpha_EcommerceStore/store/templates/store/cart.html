@@ -1,0 +1,204 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Cart - Fashion Store</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #ffe4ec;
+        }
+
+        header {
+            background: #222;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .cart-container {
+            background: white;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #ccc;
+        }
+
+        h2 {
+            color: #e91e63;
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #ffe4ec;
+        }
+
+        .total {
+            text-align: right;
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            background: #e91e63;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+        }
+
+        .button:hover {
+            background: #c2185b;
+        }
+
+        .remove-button {
+            background: #d32f2f;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .remove-button:hover {
+            background: #b71c1c;
+        }
+
+        .update-button {
+            background: #e91e63;
+            color: white;
+            padding: 8px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .update-button:hover {
+            background: #c2185b;
+        }
+
+        .quantity-input {
+            width: 55px;
+            padding: 7px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Fashion Store</h1>
+    <p>My Shopping Cart</p>
+</header>
+
+<div class="cart-container">
+
+    <h2>Your Cart Items</h2>
+
+    {% if cart_items %}
+
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in cart_items %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+
+            <td>₹{{ item.product.price }}</td>
+
+            <td>
+                <form method="POST" action="{% url 'update_cart' item.product.id %}">
+                    {% csrf_token %}
+
+                    <input
+                        type="number"
+                        name="quantity"
+                        value="{{ item.quantity }}"
+                        min="1"
+                        max="{{ item.product.stock }}"
+                        required
+                        class="quantity-input"
+                    >
+
+                    <br>
+
+                    <button type="submit" class="update-button">
+                        Update
+                    </button>
+                </form>
+            </td>
+
+            <td>₹{{ item.subtotal }}</td>
+
+            <td>
+                <form method="POST" action="{% url 'remove_from_cart' item.product.id %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="remove-button">
+                        Remove
+                    </button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <div class="total">
+        Total: ₹{{ total }}
+    </div>
+
+    <div class="actions">
+        <a href="/" class="button">Continue Shopping</a>
+
+        <a href="{% url 'checkout' %}" class="button">
+            Proceed to Checkout
+        </a>
+    </div>
+
+    {% else %}
+
+    <h3 style="text-align:center;">Your cart is empty!</h3>
+
+    <div class="actions">
+        <a href="/" class="button">Start Shopping</a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
