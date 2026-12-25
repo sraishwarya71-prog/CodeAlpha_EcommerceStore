@@ -110,8 +110,24 @@ def checkout(request):
         customer_name = request.POST.get('customer_name')
         address = request.POST.get('address')
 
+        payment_method = request.POST.get(
+            'payment_method',
+            'Cash on Delivery'
+        )
+
+        valid_methods = [
+            'Cash on Delivery',
+            'UPI',
+            'Card'
+        ]
+
+        if payment_method not in valid_methods:
+            payment_method = 'Cash on Delivery'
+
         if not customer_name or not address:
-            return render(request, 'store/checkout.html')
+            return render(request, 'store/checkout.html', {
+                'error': 'Please enter your name and address.'
+            })
 
         with transaction.atomic():
             total = 0
@@ -134,7 +150,8 @@ def checkout(request):
             order = Order.objects.create(
                 customer_name=customer_name,
                 address=address,
-                total_amount=total
+                total_amount=total,
+                payment_method=payment_method
             )
 
             for product, quantity in products:
@@ -209,5 +226,3 @@ def user_login(request):
 def user_logout(request):
     logout(request)
     return redirect('home')
-
-
